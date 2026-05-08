@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block description %}{{ article.description }}{% endblock %}
+
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ article.title }}{% endblock %}
+{% block og_description %}{{ article.description }}{% endblock %}
+
+{% block twitter_title %}{{ article.title }}{% endblock %}
+{% block twitter_description %}{{ article.description }}{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{ article.title|escapejs }}",
+  "description": "{{ article.description|escapejs }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ article.author.username|escapejs }}"
+  },
+  "datePublished": "{{ article.created_at|date:'c' }}",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ request.build_absolute_uri|escapejs }}"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="hero mx-auto" style="max-width: 800px;">
+    <h1 class="mb-4 fw-bold lh-sm">{{ article.title }}</h1>
+    <div class="d-flex justify-content-between align-items-center text-muted mb-5 small pb-3 border-bottom">
+        <span>Автор: <strong>{{ article.author.username }}</strong></span>
+        <span>Опубликовано: {{ article.created_at|date:"d.m.Y H:i" }}</span>
+    </div>
+    {% if article.image %}
+    <div class="mb-5 text-center">
+        <img src="{{ article.image.url }}" alt="{{ article.image_alt }}" class="img-fluid rounded-4 shadow-sm" style="max-height: 500px; width: 100%; object-fit: cover;">
+    </div>
+    {% endif %}
+    <div class="article-content" style="line-height: 1.8; font-size: 1.1rem;">
+        {{ article.content|safe }}
+    </div>
+    
+    <div class="mt-5 pt-3 border-top">
+        <h6 class="text-muted">Теги:</h6>
+        <div>
+            {% for keyword in article.keywords %}
+            <span class="badge bg-secondary me-1">{{ keyword }}</span>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

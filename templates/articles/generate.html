@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Генерация AI Статьи{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="hero">
+            <h2 class="mb-4 fw-bold text-center">Генерация SEO Статьи</h2>
+
+            <div class="alert alert-info text-center mb-4">
+                У вас использовано генераций сегодня: <strong>{{ daily_count }} / 5</strong>
+            </div>
+
+            {% if error_message %}
+            <div class="alert alert-danger">{{ error_message }}</div>
+            {% endif %}
+
+            {% if limit_reached %}
+            <div class="alert alert-warning text-center">Вы достигли дневного лимита генераций. Пожалуйста, попробуйте
+                завтра.</div>
+            {% else %}
+            <form method="post" id="genForm">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Тема для нейросети (максимально точно опишите о чем
+                        написать)</label>
+                    {{ form.topic }}
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">Сгенерировать статью 🚀</button>
+                </div>
+            </form>
+
+            <div id="loader" class="text-center mt-4" style="display: none;">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2 text-muted">ИИ пишет статью, ждите, коллега ...</p>
+            </div>
+
+            <script>
+                document.getElementById('genForm').addEventListener('submit', function () {
+                    document.getElementById('submitBtn').disabled = true;
+                    document.getElementById('loader').style.display = 'block';
+                });
+            </script>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

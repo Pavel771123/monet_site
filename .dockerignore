@@ -1,0 +1,14 @@
+venv/
+.env
+db.sqlite3
+staticfiles/
+media/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+scratch/
+verification_log.txt
+Dockerfile
+docker-compose.yml
+nginx/
