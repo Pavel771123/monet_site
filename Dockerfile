@@ -12,6 +12,9 @@ RUN pip install --no-cache-dir -r requirements.txt gunicorn
 # Копирование проекта
 COPY . .
 
+# Создание папки для БД и статики
+RUN mkdir -p /app/db /app/staticfiles /app/media
+
 # Сборка статических файлов
 RUN python manage.py collectstatic --noinput
 
